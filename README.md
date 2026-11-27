@@ -32,6 +32,7 @@ Kotlin + ViewBinding 的 Android Library（`:core_framework`），接入使用�
 - [分包与职责](docs/ARCHITECTURE.md)：框架与业务边界。
 - [旧版迁移](docs/MIGRATION.md)：删除的业务模板与接口变化。
 - [开发约束](AGENTS.md)：脱敏、安全、注释与验证约定。
+- [工程维护记录](docs/DEVELOPMENT_HISTORY.md)：历史修订与实际检查范围。
 
 ## 工具链与验证
 
@@ -39,14 +40,6 @@ Kotlin + ViewBinding 的 Android Library（`:core_framework`），接入使用�
 
 仓库通过 `gradle/gradle-daemon-jvm.properties` 与 Foojay 配置 JetBrains JDK 17；这是 Gradle 运行 JDK，不等同于各模块的 JVM 字节码目标。接入源码 Library 时使用宿主工程的工具链，不需要复制示例 App 或 daemon 配置。
 
-此次改动仅做源码、资源、脱敏和文档一致性检查，**未执行 Gradle 构建、测试或安装**。请在 Android Studio 验证示例列表、独立 HTTP/WS 启动及 Room 代码生成；HTTP/WS 联调需要自己的后端。
+接入时在 Android Studio 验证示例列表、独立 HTTP/WS 启动及 Room 代码生成；HTTP/WS 联调需要自己的后端。既有检查边界见[工程维护记录](docs/DEVELOPMENT_HISTORY.md)。
 
 许可证：[MIT](LICENSE)。
-
-## 工程维护记录
-
-### 2026-11-20：Agent 任务收尾与实现原则
-
-长期约定见 [AGENTS.md](AGENTS.md)。本次补充四项要求：完成工作后同步相关 Markdown 与版本更新日志；修正过时或错误的技术说明；避免过度防御式编程；大规模任务在 commit / push 前再次 update，处理远程冲突后再交付。用户可感知变化沿用用户版本日志，纯工程维护记于本文。
-
-本次仅修改工程文档，静态检查覆盖规则一致性、原有内容保全、新增本地链接与 `git diff --check`；未运行构建、测试、Lint 或设备验证。
